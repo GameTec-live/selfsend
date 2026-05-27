@@ -1,10 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig = {
-    output: "standalone",
-    outputFileTracingIncludes: {
-        "/*": ["./drizzle/**/*"],
-    },
+    output: "standalone"
 } satisfies NextConfig;
 
 export default nextConfig;

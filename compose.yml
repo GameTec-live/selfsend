@@ -1,0 +1,35 @@
+services:
+  selfsend:
+    image: ghcr.io/gametec-live/selfsend:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      DB_FILE_NAME: "file:/data/selfsend.db"
+      BETTER_AUTH_URL: "https://selfsend.example.com"
+      BETTER_AUTH_SECRET: "replace-with-at-least-32-random-characters"
+      DISABLE_PASSWORD_SIGNIN: "false"
+
+      SMTP_HOST: "smtp.example.com"
+      SMTP_PORT: "587"
+      SMTP_SECURE: "false"
+      SMTP_USER: "smtp-user"
+      SMTP_PASSWORD: "smtp-password"
+      SMTP_FROM: "noreply@example.com"
+      ALLOWED_SENDERS: "noreply@example.com,@example.com,*test@example.com"
+      API_KEY_RATE_LIMIT_ENABLED: "false"
+
+      OIDC_PROVIDER_ID: "oidc"
+      OIDC_PROVIDER_NAME: "OIDC"
+      OIDC_DISCOVERY_URL: "https://issuer.example.com/.well-known/openid-configuration"
+      OIDC_ISSUER: "https://issuer.example.com"
+      OIDC_CLIENT_ID: "replace-with-client-id"
+      OIDC_CLIENT_SECRET: "replace-with-client-secret"
+      OIDC_SCOPES: "openid profile email"
+      OIDC_PKCE: "true"
+      OIDC_DISABLE_SIGNUP: "false"
+    volumes:
+      - ./data:/data

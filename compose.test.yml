@@ -1,0 +1,34 @@
+name: selfsend-test
+
+services:
+  selfsend:
+    image: selfsend:test
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      DB_FILE_NAME: "file:/data/selfsend.db"
+      BETTER_AUTH_URL: "http://localhost:3000"
+      BETTER_AUTH_SECRET: "test-secret-change-me-32-characters-min"
+      DISABLE_PASSWORD_SIGNIN: "false"
+
+      SMTP_HOST: "mailcatcher"
+      SMTP_PORT: "1025"
+      SMTP_SECURE: "false"
+      SMTP_FROM: "test@selfsend.local"
+      ALLOWED_SENDERS: "@selfsend.local"
+    volumes:
+      - ./test-data:/data
+    depends_on:
+      - mailcatcher
+
+  mailcatcher:
+    image: schickling/mailcatcher:latest
+    ports:
+      - "1080:1080"
+      - "1025:1025"
